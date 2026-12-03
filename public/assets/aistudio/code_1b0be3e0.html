@@ -1,0 +1,245 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><title>MuseForge</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-high":"#282a2f","tertiary-fixed":"#ffdcbb","primary-container":"#a078ff","surface-dim":"#111318","on-primary-fixed-variant":"#5516be","outline":"#958ea0","on-secondary-container":"#00424e","on-tertiary-fixed-variant":"#673d00","on-primary":"#3c0091","outline-variant":"#494454","surface-container-low":"#1a1b21","on-tertiary-fixed":"#2c1700","on-secondary-fixed":"#001f26","on-secondary":"#003640","error":"#ffb4ab","on-secondary-fixed-variant":"#004e5c","on-background":"#e2e2e9","on-primary-container":"#340080","primary-fixed":"#e9ddff","surface":"#111318","on-error-container":"#ffdad6","tertiary-fixed-dim":"#ffb869","tertiary-container":"#ca801e","on-surface":"#e2e2e9","secondary":"#4cd7f6","on-surface-variant":"#cbc3d7","secondary-fixed-dim":"#4cd7f6","secondary-fixed":"#acedff","surface-bright":"#37393f","on-tertiary-container":"#3f2300","surface-container":"#1e1f25","primary-fixed-dim":"#d0bcff","surface-container-highest":"#33353a","surface-container-lowest":"#0c0e13","secondary-container":"#03b5d3","inverse-on-surface":"#2e3036","inverse-primary":"#6d3bd7","primary":"#d0bcff","tertiary":"#ffb869","surface-tint":"#d0bcff","background":"#111318","surface-variant":"#33353a","inverse-surface":"#e2e2e9","on-tertiary":"#482900","error-container":"#93000a","on-error":"#690005","on-primary-fixed":"#23005c"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"0.75rem","margin":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem"},"fontFamily":{"headline-md":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"title-md":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"]},"fontSize":{"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-lg":["16px",{"lineHeight":"22px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}],"title-md":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}]}}}}</script><style id="waveform-animations">@keyframes waveBounce{0%,100%{transform:scaleY(0.65);filter:brightness(0.95);}50%{transform:scaleY(1.25);filter:brightness(1.18) drop-shadow(0 0 6px rgba(76,215,246,0.45));}}#waveform-1>div:nth-child(-n+10){transform-origin:center;animation:waveBounce 1.1s ease-in-out infinite;will-change:transform,filter;}#waveform-1>div:nth-child(-n+10):nth-child(2n){animation-duration:0.9s;animation-delay:-0.25s;}#waveform-1>div:nth-child(-n+10):nth-child(3n){animation-duration:1.35s;animation-delay:-0.6s;}#waveform-1>div:nth-child(-n+10):nth-child(4n){animation-duration:1.5s;animation-delay:-0.9s;}#waveform-1>div:nth-child(-n+10):nth-child(5n){animation-duration:1.6s;animation-delay:-0.4s;}@media (prefers-reduced-motion:reduce){#waveform-1>div:nth-child(-n+10){animation:none;}}</style></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Back" class="w-12 h-12 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors shrink-0" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="MuseForge Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSsEc8D5iNxQ1V2Wf_-HSwbM2uWai6yIGpNLCmRpMDEedT99iC57AcmAo14F5NjG7enO74BSoVEdhII2iS70wWzroBGVdOjT5ADHq5FEO-5vOE6n4cYlU_WU6uw_koJVdaOyT38VcpkGNV6JPBdtLokW-gTaVCciyT7s5B9Pjl5mzmL419d2B9QPKcQctCfXlX7T5mket_2zOqemX390EpyX6JaP_v9V_DW8bMXwE"><span class="font-title-lg text-title-lg text-on-surface truncate">Generation Results &amp; Track Variations</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<!-- Prompt Summary Pill & Subtitle -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="inline-flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container-high shadow-sm max-w-full">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Late night lo-fi synthwave drive, 95 BPM, Female vocals</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0 px-2 py-0.5 rounded-full bg-secondary/10">2 Takes</span>
+</div>
+</div>
+<!-- Track Variation Cards -->
+<div class="flex flex-col gap-space-md">
+<!-- Take 1 Card (Active / Playing State) -->
+<div class="flex flex-col gap-space-md p-space-md rounded-xl bg-surface-container shadow-lg relative overflow-hidden" id="card-take-1">
+<!-- Subtle ambient glow for active card -->
+<div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/15 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<!-- Top Row: Cover Art + Title & Metadata -->
+<div class="flex items-start gap-space-md relative z-10">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Atmospheric lo-fi synthwave album cover art showing a rain-slicked neon-lit cyberpunk highway at midnight, glowing violet and cyan streetlights reflecting on wet asphalt, retro-futuristic car taillights fading into mist, moody dark charcoal sky, digital illustration aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhgGRhlo_D2934ECd8lsQ2SLwoToNCu7IgUMBNa2wA_-M8g9O4Rjr38-w-SvXgXuo_32464HsrnoI6zlb6SXtkv5tOJw7ZJRV7UUQZqn68jQ5YhhTGQE-PckOkQyxaeZmB0FWeJYMaEhKcBIUsZOHzCzSHbZarVqBsSdfzOb0vlYcXNsOi5xeT6kzVcRx67YR6GtT_gCnDYp0oKwN7FJ8mTAgUal3-TWceKwF4xK0">
+<div class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-primary">Take 1</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-space-xs">
+<div class="flex items-center justify-between gap-space-xs">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate">Neon Rain</h2>
+<span class="font-label-md text-label-md text-secondary shrink-0">02:45</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">95 BPM • Female Vocals</p>
+<!-- Genre Tags -->
+<div class="flex items-center gap-space-xs pt-1 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm">Lo-Fi</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/20 text-secondary font-label-sm text-label-sm">Synthwave</span>
+</div>
+</div>
+</div>
+<!-- Middle Row: Interactive Play/Pause + Mini Audio Waveform -->
+<div class="flex items-center gap-space-sm p-2 rounded-xl bg-surface-container-low relative z-10">
+<button aria-label="Play or pause Neon Rain" class="w-12 h-12 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-transform" id="play-btn-1" onclick="togglePlay(1)" type="button">
+<span class="material-symbols-outlined text-[24px]" id="play-icon-1" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<!-- Mini Waveform (Active Violet-to-Cyan Gradient) -->
+<div class="flex-1 flex items-center justify-between gap-[3px] h-10 px-2 overflow-hidden" id="waveform-1">
+<!-- Played bars (violet to cyan) -->
+<div class="w-1 rounded-full bg-primary-container h-3 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-primary-container h-6 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-primary-container h-4 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-primary h-8 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-primary h-5 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-secondary h-9 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-secondary h-7 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-secondary h-4 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-secondary-container h-6 transition-all duration-300"></div>
+<div class="w-1 rounded-full bg-secondary-container h-8 transition-all duration-300"></div>
+<!-- Unplayed bars -->
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-7"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-4"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-6"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-3"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-8"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-4"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-6"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/30 h-3"></div>
+</div>
+</div>
+<!-- Bottom Row: Actions (Heart/Save & Download MP3) -->
+<div class="flex items-center justify-between pt-1 relative z-10">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary" id="status-1">Playing Preview</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Save Neon Rain to favorites" class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-primary transition-colors active:scale-95" id="heart-btn-1" onclick="toggleHeart(1)" type="button">
+<span class="material-symbols-outlined text-[22px]" id="heart-icon-1" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button aria-label="Download Neon Rain MP3" class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors active:scale-95" id="dl-btn-1" onclick="triggerDownload(1)" type="button">
+<span class="material-symbols-outlined text-[22px]" id="dl-icon-1">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Take 2 Card (Idle State) -->
+<div class="flex flex-col gap-space-md p-space-md rounded-xl bg-surface-container shadow-md relative overflow-hidden" id="card-take-2">
+<!-- Top Row: Cover Art + Title & Metadata -->
+<div class="flex items-start gap-space-md relative z-10">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Dreamy synthwave album cover art featuring a lone retro sports car parked on a cliff overlooking a glowing violet and cyan city skyline at night, starry sky, soft lo-fi film grain, moody dark charcoal atmosphere, vibrant neon reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmeQt0kSJku0Ilqb-BnM7AoDKSzAqHyWYtQr3xYbBtIGONfQCmVSAQieQr8EwJa5oSM5eQjVHuMdwBGIlWMxj-Ma4Eif59EC0E9L_bwpXHjXIZnLO_Gj-EzLFzJwlqg4I1Y_XtikwH_kUXTJMpZjfqI2YhfiKv7ktEeufZGCq0zGF0djvHtCMjyOyMIGArGFcVxqqHK3wnSCf83KyuJcF3-IP-e78wLvRLS6U6LBw">
+<div class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Take 2</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-space-xs">
+<div class="flex items-center justify-between gap-space-xs">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate">Midnight Echoes</h2>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">02:45</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">95 BPM • Female Vocals</p>
+<!-- Genre Tags -->
+<div class="flex items-center gap-space-xs pt-1 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Lo-Fi</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Synthwave</span>
+</div>
+</div>
+</div>
+<!-- Middle Row: Interactive Play/Pause + Mini Audio Waveform -->
+<div class="flex items-center gap-space-sm p-2 rounded-xl bg-surface-container-low relative z-10">
+<button aria-label="Play or pause Midnight Echoes" class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-all" id="play-btn-2" onclick="togglePlay(2)" type="button">
+<span class="material-symbols-outlined text-[24px]" id="play-icon-2" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Mini Waveform (Inactive State) -->
+<div class="flex-1 flex items-center justify-between gap-[3px] h-10 px-2 overflow-hidden" id="waveform-2">
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-4"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-7"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-3"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-8"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-6"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-9"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-4"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-6"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-7"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-3"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-8"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-4"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-6"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-7"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-3"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-5"></div>
+<div class="w-1 rounded-full bg-on-surface-variant/35 h-4"></div>
+</div>
+</div>
+<!-- Bottom Row: Actions (Heart/Save & Download MP3) -->
+<div class="flex items-center justify-between pt-1 relative z-10">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="status-2">Tap play to preview</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Save Midnight Echoes to favorites" class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors active:scale-95" id="heart-btn-2" onclick="toggleHeart(2)" type="button">
+<span class="material-symbols-outlined text-[22px]" id="heart-icon-2">favorite</span>
+</button>
+<button aria-label="Download Midnight Echoes MP3" class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors active:scale-95" id="dl-btn-2" onclick="triggerDownload(2)" type="button">
+<span class="material-symbols-outlined text-[22px]" id="dl-icon-2">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Regenerate / Studio Action Footer -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" onclick="regenerateVariations()" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+<span>Regenerate</span>
+</button>
+<button class="flex-1 h-12 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md active:scale-[0.98] transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Open in Studio</span>
+</button>
+</div>
+</div>
+<script>
+  let playingTrack = 1;
+  const likedTracks = { 1: true, 2: false };
+
+  function togglePlay(trackId) {
+    const icon1 = document.getElementById('play-icon-1');
+    const icon2 = document.getElementById('play-icon-2');
+    const btn1 = document.getElementById('play-btn-1');
+    const btn2 = document.getElementById('play-btn-2');
+    const status1 = document.getElementById('status-1');
+    const status2 = document.getElementById('status-2');
+
+    if (playingTrack === trackId) {
+      playingTrack = null;
+      document.getElementById(`play-icon-${trackId}`).textContent = 'play_arrow';
+      document.getElementById(`status-${trackId}`).textContent = 'Paused';
+    } else {
+      playingTrack = trackId;
+      icon1.textContent = trackId === 1 ? 'pause' : 'play_arrow';
+      icon2.textContent = trackId === 2 ? 'pause' : 'play_arrow';
+
+      if (trackId === 1) {
+        btn1.className = 'w-12 h-12 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-transform';
+        btn2.className = 'w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-all';
+        status1.textContent = 'Playing Preview';
+        status1.className = 'font-label-sm text-label-sm text-secondary';
+        status2.textContent = 'Tap play to preview';
+        status2.className = 'font-label-sm text-label-sm text-on-surface-variant';
+      } else {
+        btn2.className = 'w-12 h-12 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-transform';
+        btn1.className = 'w-12 h-12 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-all';
+        status2.textContent = 'Playing Preview';
+        status2.className = 'font-label-sm text-label-sm text-secondary';
+        status1.textContent = 'Tap play to preview';
+        status1.className = 'font-label-sm text-label-sm text-on-surface-variant';
+      }
+    }
+  }
+
+  function toggleHeart(trackId) {
+    likedTracks[trackId] = !likedTracks[trackId];
+    const btn = document.getElementById(`heart-btn-${trackId}`);
+    const icon = document.getElementById(`heart-icon-${trackId}`);
+    if (likedTracks[trackId]) {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('text-primary');
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      btn.classList.remove('text-primary');
+      btn.classList.add('text-on-surface-variant');
+    }
+  }
+
+  function triggerDownload(trackId) {
+    const icon = document.getElementById(`dl-icon-${trackId}`);
+    const btn = document.getElementById(`dl-btn-${trackId}`);
+    icon.textContent = 'check';
+    btn.classList.add('text-secondary');
+    setTimeout(() => {
+      icon.textContent = 'download';
+      btn.classList.remove('text-secondary');
+    }, 1800);
+  }
+
+  function regenerateVariations() {
+    const status1 = document.getElementById('status-1');
+    const status2 = document.getElementById('status-2');
+    status1.textContent = 'Refreshing take...';
+    status2.textContent = 'Refreshing take...';
+    setTimeout(() => {
+      status1.textContent = playingTrack === 1 ? 'Playing Preview' : 'Tap play to preview';
+      status2.textContent = playingTrack === 2 ? 'Playing Preview' : 'Tap play to preview';
+    }, 900);
+  }
+</script></main>
+
+</body></html>

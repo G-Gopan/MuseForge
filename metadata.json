@@ -1,0 +1,6 @@
+{
+  "name": "MuseForge",
+  "description": "AI-powered music creation studio with lyric songwriting, track variations, synced waveform player, and audio export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

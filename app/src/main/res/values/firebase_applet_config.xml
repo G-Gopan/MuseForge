@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-museforg-f98018cd-7b45-4e74-aab3-bff896687f83</string>
+    <string name="recaptcha_site_key" translatable="false">6LcS4TkuAAAAAFGS_f4s2sF5rdiK5Nc43qV9r3Zk</string>
+</resources>

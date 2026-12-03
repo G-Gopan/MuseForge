@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStudioUser(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             data.credits is int && data.credits >= 0 && data.credits <= 100000 &&
+             data.totalTracksCreated is int && data.totalTracksCreated >= 0 && data.totalTracksCreated <= 100000 &&
+             data.preferredQuality in ['192kbps', '320kbps'] &&
+             data.defaultBpm is int && data.defaultBpm >= 60 && data.defaultBpm <= 160 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMusicTrack(data, ownerId) {
+      return data.userId is string && data.userId == ownerId && data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.artistName is string && data.artistName.size() >= 1 && data.artistName.size() <= 80 &&
+             data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 400 &&
+             data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 40 &&
+             data.mood is string && data.mood.size() >= 1 && data.mood.size() <= 40 &&
+             data.vocalStyle in ['Male', 'Female', 'Duet', 'Auto', 'Instrumental'] &&
+             data.instrumentalOnly is bool &&
+             data.bpm is int && data.bpm >= 60 && data.bpm <= 160 &&
+             data.durationSeconds is int && data.durationSeconds >= 15 && data.durationSeconds <= 600 &&
+             data.takeLabel is string && data.takeLabel.size() >= 1 && data.takeLabel.size() <= 40 &&
+             data.coverKey in ['neon_rain', 'midnight_echoes', 'midnight_circuit', 'velvet_echoes'] &&
+             data.favorite is bool &&
+             data.exported is bool &&
+             data.exportedFormat is string && data.exportedFormat.size() >= 1 && data.exportedFormat.size() <= 40 &&
+             data.synthSeed is int && data.synthSeed >= 0 && data.synthSeed <= 9999999 &&
+             data.chordProgression is string && data.chordProgression.size() >= 1 && data.chordProgression.size() <= 120 &&
+             data.lyricsLines is list && data.lyricsLines.size() <= 40 &&
+             (data.lyricsLines.size() == 0 || data.lyricsLines[0] is string) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidLyricProject(data, ownerId) {
+      return data.userId is string && data.userId == ownerId && data.userId == request.auth.uid &&
+             data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 280 &&
+             data.tone in ['Melancholic', 'Euphoric', 'Dreamy', 'Gritty', 'Nostalgic'] &&
+             data.language in ['English', 'Spanish', 'Japanese', 'French'] &&
+             data.bpm is int && data.bpm >= 60 && data.bpm <= 160 &&
+             data.verse1 is string && data.verse1.size() <= 1000 &&
+             data.chorus is string && data.chorus.size() <= 1000 &&
+             data.verse2 is string && data.verse2.size() <= 1000 &&
+             data.bridge is string && data.bridge.size() <= 1000 &&
+             data.outro is string && data.outro.size() <= 1000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'credits', 'totalTracksCreated',
+                         'preferredQuality', 'defaultBpm', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'credits', 'totalTracksCreated',
+                         'preferredQuality', 'defaultBpm', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidStudioUser(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidStudioUser(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['credits', 'totalTracksCreated', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredQuality', 'defaultBpm', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /tracks/{trackId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(trackId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(trackId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'artistName', 'prompt', 'genre', 'mood',
+                           'vocalStyle', 'instrumentalOnly', 'bpm', 'durationSeconds',
+                           'takeLabel', 'coverKey', 'favorite', 'exported', 'exportedFormat',
+                           'synthSeed', 'chordProgression', 'lyricsLines', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'artistName', 'prompt', 'genre', 'mood',
+                           'vocalStyle', 'instrumentalOnly', 'bpm', 'durationSeconds',
+                           'takeLabel', 'coverKey', 'favorite', 'exported', 'exportedFormat',
+                           'synthSeed', 'chordProgression', 'lyricsLines', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidMusicTrack(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(trackId) &&
+                         isValidMusicTrack(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['title', 'artistName', 'exported', 'exportedFormat', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['lyricsLines', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(trackId);
+      }
+
+      match /lyricProjects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'topic', 'tone', 'language', 'bpm',
+                           'verse1', 'chorus', 'verse2', 'bridge', 'outro',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'topic', 'tone', 'language', 'bpm',
+                           'verse1', 'chorus', 'verse2', 'bridge', 'outro',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidLyricProject(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         isValidLyricProject(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'topic', 'tone', 'language', 'bpm',
+                           'verse1', 'chorus', 'verse2', 'bridge', 'outro',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+      }
+    }
+  }
+}
